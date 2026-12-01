@@ -413,6 +413,56 @@ a.btn{text-decoration:none;color:inherit}
 #mail-thread .mm-text.clamp{-webkit-line-clamp:16}
 .mailpage-title{font-size:18px;overflow-wrap:anywhere}
 /* Änderungswünsche & Ideen */
+.focuspage{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,470px);gap:16px;align-items:start}
+@media (max-width:900px){.focuspage{grid-template-columns:minmax(0,1fr)}}
+.focus-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px;max-height:calc(100vh - 160px);overflow:auto}
+.focus-list .fl-head{padding:6px 8px 8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}
+.focus-list .fl-head h4{margin:0}
+.fl{list-style:none;margin:0;padding:0}
+.fl-row{display:grid;grid-template-columns:20px 12px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px;border-radius:8px;cursor:pointer}
+.fl-row+.fl-row{border-top:1px solid var(--line)}
+.fl-row:hover{background:var(--surface-2)}
+.fl-row[aria-current="true"]{background:var(--accent-soft)}
+.fl-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fl-rank{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:right;padding-top:3px}
+.fl-dot{width:11px;height:11px;border-radius:50%;background:var(--c);margin-top:5px}
+.fl-dot.hot{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--bad)}
+.fl-client{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-title{font-weight:600;font-size:14px;overflow-wrap:anywhere;line-height:1.3}
+.fl-why{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.fl-why .pill{font-size:11.5px;padding:0 7px;line-height:1.5}
+.why{font-size:11.5px;line-height:1.5;padding:0 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.why.bad{background:color-mix(in srgb,var(--bad) 11%,var(--surface));color:var(--bad);border-color:transparent}
+.why.warn{background:color-mix(in srgb,var(--warn) 12%,var(--surface));color:var(--warn);border-color:transparent}
+.why.star{background:color-mix(in srgb,#d99a00 15%,var(--surface));color:#8a5d00;border-color:transparent}
+.fl-side{display:flex;align-items:center;gap:6px;padding-top:1px}
+.fl-side .avatars{margin-left:0}
+.star-btn{border:0;background:none;cursor:pointer;color:var(--muted);padding:3px;line-height:0;border-radius:6px}
+.star-btn:hover{background:var(--surface-2)}
+.star-btn svg{width:17px;height:17px}
+.star-btn[aria-pressed="true"]{color:#d99a00}
+.star-btn[aria-pressed="true"] svg{fill:currentColor}
+.globe-ph{border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px;color:var(--muted);font-size:13px;margin-bottom:12px}
+.fd{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--r);padding:14px 16px;display:grid;gap:14px;min-width:0}
+.fd-client{font-size:13px;color:var(--muted)}
+.fd h3{margin:2px 0 0;font-size:20px;overflow-wrap:anywhere}
+.fd-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fd h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.fd-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:14px;margin:0}
+.fd-facts dt{color:var(--muted)}
+.fd-facts dd{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fd-notes{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.fd-mails{display:grid;gap:8px}
+.fd-mail{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:var(--surface-2)}
+.fd-mail .mh{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:12px}
+.fd-mail .mh b{color:var(--ink);font-weight:600}
+.fd-mail .ms{font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.fd-mail .mt2{margin-top:2px;color:var(--muted);overflow-wrap:anywhere}
+.fd-mail.in{border-left:3px solid var(--warn)}
+.fd-actions{display:flex;flex-wrap:wrap;gap:8px}
+.fd-rule{font-size:12.5px;color:var(--muted)}
+.fd-rule summary{cursor:pointer}
+.fd-rule ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
 .ideaspage{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.ideaspage{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:901px){.idea-form{position:sticky;top:78px}}
@@ -596,6 +646,9 @@ a.btn{text-decoration:none;color:inherit}
     <button class="tab" role="tab" data-view="week" id="tab-week">Woche</button>
     <button class="tab" role="tab" data-view="day" id="tab-day">Tag</button>
   </div>
+  <div class="tabs" role="tablist" aria-label="Überblick">
+    <button class="tab" role="tab" data-view="focus" id="tab-focus" title="Alle offenen Jobs nach Dringlichkeit">Kugel</button>
+  </div>
   </nav>
   <div class="top-right">
   <span class="sync" id="sync" data-state="connecting">Verbinde …</span>
@@ -713,6 +766,17 @@ a.btn{text-decoration:none;color:inherit}
   </section>
 
   <!-- ÄNDERUNGSWÜNSCHE & IDEEN -->
+  <section class="view" id="view-focus" aria-labelledby="tab-focus" hidden>
+    <div class="toolbar">
+      <h2 class="mailpage-title">Was ist am dringendsten?</h2>
+      <span class="grow"></span>
+      <div class="seg" id="focus-scope" role="group" aria-label="Welche Jobs zeigen"><button type="button" data-scope="me">Meine Jobs</button><button type="button" data-scope="all">Alle Jobs</button></div>
+    </div>
+    <div class="focuspage">
+      <div class="focus-stage" id="focus-stage"></div>
+      <section class="focus-list" id="focus-list" aria-label="Offene Jobs nach Dringlichkeit"></section>
+    </div>
+  </section>
   <section class="view" id="view-ideas" aria-label="Änderungswünsche und Ideen" hidden>
     <div class="toolbar">
       <button class="btn" id="ideas-back" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Projekte</span></button>
@@ -786,7 +850,8 @@ const ICON = {
   x: '<path d="m4 4 8 8M12 4l-8 8"/>',
   chev: '<path d="m4 6 4 4 4-4"/>',
   mail: '<rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.6 4.6 5.4 4.2 5.4-4.2"/>',
-  back: '<path d="M10 3 5 8l5 5"/>'
+  back: '<path d="M10 3 5 8l5 5"/>',
+  star: '<path d="M8 1.9l1.85 3.85 4.2.55-3.07 2.93.77 4.17L8 11.37 4.25 13.4l.77-4.17L1.95 6.3l4.2-.55z"/>'
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const pad = n => String(n).padStart(2, '0');
@@ -868,10 +933,11 @@ const S = {
   tilesOpen: prefs.tilesOpen !== false, tileOpen: new Map(Object.entries(prefs.tileOpen || {}).filter(([, v]) => typeof v === 'boolean')),
   notesOpen: prefs.notesOpen !== false, jobNotes: new Map(Object.entries(prefs.jobNotes || {}).filter(([, v]) => typeof v === 'boolean')),
   expanded: new Set(), dragging: false, pending: false, sortables: [], boardSortable: null,
-  ideas: new Map(), ideaComments: new Map(), ideasErr: null, ideasLoaded: false, ideasSig: '', ideaSort: prefs.ideaSort === 'old' ? 'old' : 'new', ideaFilter: ['open', 'done'].includes(prefs.ideaFilter) ? prefs.ideaFilter : 'all', ideaDrafts: new Map(), ideaEdit: null
+  ideas: new Map(), ideaComments: new Map(), ideasErr: null, ideasLoaded: false, ideasSig: '', ideaSort: prefs.ideaSort === 'old' ? 'old' : 'new', ideaFilter: ['open', 'done'].includes(prefs.ideaFilter) ? prefs.ideaFilter : 'all', ideaDrafts: new Map(), ideaEdit: null,
+  focusScope: prefs.focusScope === 'all' ? 'all' : 'me', focusSel: null
 };
 function savePrefs() {
-  try { localStorage.setItem('pb-prefs-v1', JSON.stringify({ person: S.person, showDone: S.showDone, density: S.density, weekend: S.weekend, notesOpen: S.notesOpen, jobNotes: Object.fromEntries(S.jobNotes), tilesOpen: S.tilesOpen, tileOpen: Object.fromEntries(S.tileOpen), ideaSort: S.ideaSort, ideaFilter: S.ideaFilter })); } catch (e) { /* egal */ }
+  try { localStorage.setItem('pb-prefs-v1', JSON.stringify({ person: S.person, showDone: S.showDone, density: S.density, weekend: S.weekend, notesOpen: S.notesOpen, jobNotes: Object.fromEntries(S.jobNotes), tilesOpen: S.tilesOpen, tileOpen: Object.fromEntries(S.tileOpen), ideaSort: S.ideaSort, ideaFilter: S.ideaFilter, focusScope: S.focusScope })); } catch (e) { /* egal */ }
 }
 
 /* ---------- Abgeleitete Daten ---------- */
@@ -1152,6 +1218,7 @@ async function render() {
   else if (S.view === 'month') renderMonth();
   else if (S.view === 'mail') renderMailView();
   else if (S.view === 'ideas') renderIdeas();
+  else if (S.view === 'focus') renderFocus();
   else renderDay();
   $('#idea-btn').setAttribute('aria-pressed', String(S.view === 'ideas'));
 }
@@ -2111,6 +2178,131 @@ function renderMailView() {
   col.scrollTop = scroll;
 }
 
+
+/* ---------- Kugel: Dringlichkeit (Liste + Detail) ---------- */
+// Punkte je Job – rechnet nur mit Daten, die es im Board schon gibt (plus optionaler Stern „wichtig“)
+function jobUrgency(p) {
+  const why = []; let score = 0;
+  const now = Date.now(), t0 = today();
+  if (p.star) { score += 40; why.push(['Als wichtig markiert', 'star']); }
+  let dueDiff = null;
+  if (p.due) {
+    dueDiff = Math.round((parseYmd(p.due) - t0) / 864e5);
+    if (dueDiff < 0) { score += 60 + Math.min(30, -dueDiff * 2); why.push([`${-dueDiff} Tag${dueDiff === -1 ? '' : 'e'} überfällig`, 'bad']); }
+    else if (dueDiff <= 1) { score += 50; why.push([dueDiff === 0 ? 'Heute fällig' : 'Morgen fällig', 'bad']); }
+    else if (dueDiff <= 7) { score += 35; why.push([`Fällig in ${dueDiff} Tagen`, 'warn']); }
+    else if (dueDiff <= 14) { score += 20; why.push([`Fällig in ${dueDiff} Tagen`, '']); }
+    else score += 5;
+  }
+  if (p.status === 'arbeit') score += 20;
+  else if (p.status !== 'wartet') score += 12;
+  const mails = jobThreads(p.id).flatMap(t => (t.messages || []).map(m => ({ ...m, subject: t.subject, owner: t.owner })))
+    .filter(m => m.date).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const last = mails[0] || null;
+  let open = false;
+  if (last) {
+    const age = Math.max(0, Math.floor((now - new Date(last.date)) / 864e5));
+    if (last.dir !== 'out') {
+      open = true;
+      if (age > 21) { score += 10; why.push([`Letzte E-Mail vor ${age} Tagen unbeantwortet`, '']); }
+      else { score += 30 + Math.min(14, age * 2); why.push([age === 0 ? 'Neue E-Mail heute, noch keine Antwort' : `E-Mail seit ${age} Tag${age === 1 ? '' : 'en'} unbeantwortet`, age >= 3 ? 'bad' : 'warn']); }
+    } else if (age <= 3) { score += 6; why.push(['Kürzlich geantwortet', '']); }
+  }
+  const ws = monday(new Date()), from = ymd(ws), to = ymd(addDays(ws, 6)), td = ymd(t0);
+  let todayH = 0, weekH = 0;
+  for (const s of S.slots.values()) if (s.projectId === p.id && s.userId === S.me && s.date >= from && s.date <= to) { const hh = Number(s.hours) || 0; weekH += hh; if (s.date === td) todayH += hh; }
+  if (todayH) { score += 25; why.push([`Heute eingeplant (${fmtH(todayH)})`, 'warn']); }
+  else if (weekH) { score += 12; why.push([`Diese Woche eingeplant (${fmtH(weekH)})`, '']); }
+  const notes = sortNotes(notesOf(p.id)).filter(n => !n.done);
+  if (notes.length) { score += Math.min(12, notes.length * 3); why.push([`${notes.length} offene Notiz${notes.length === 1 ? '' : 'en'}`, '']); }
+  if (p.status === 'wartet' && !open) why.push(['Wartet auf Kunde', '']);
+  return { score, why, mails, last, todayH, weekH, notes, dueDiff, lastAt: last ? String(last.date) : '' };
+}
+function focusJobs() {
+  const out = [];
+  for (const p of S.projects.values()) {
+    if (isPers(p) || p.status === 'erledigt') continue;
+    const mem = p.members || [];
+    if (S.focusScope !== 'all' && mem.length && !mem.includes(S.me)) continue;
+    out.push({ p, u: jobUrgency(p) });
+  }
+  return out.sort((a, b) => b.u.score - a.u.score || b.u.lastAt.localeCompare(a.u.lastAt) || String(a.p.title || '').localeCompare(String(b.p.title || ''), 'de'));
+}
+const starBtn = p => h('button', { class: 'star-btn write-only', type: 'button', 'data-act': 'star', 'data-job': p.id, 'aria-pressed': String(!!p.star), title: p.star ? 'Markierung „wichtig“ entfernen' : 'Als wichtig markieren – rückt den Job nach vorn', 'aria-label': p.star ? 'Markierung wichtig entfernen' : 'Als wichtig markieren' }, svg(ICON.star));
+function renderFocus() {
+  for (const b of $$('#focus-scope button')) b.setAttribute('aria-pressed', String(b.dataset.scope === S.focusScope));
+  const list = focusJobs();
+  if (!list.some(x => x.p.id === S.focusSel)) S.focusSel = list.length ? list[0].p.id : null;
+  const box = $('#focus-list'), keep = box.scrollTop;
+  const head = h('div', { class: 'fl-head' }, h('h4', { text: 'Reihenfolge' }), h('span', { class: 'hint', style: 'margin:0', text: list.length ? `${list.length} offene Job${list.length === 1 ? '' : 's'} · dringendste oben` : '' }));
+  if (!S.loaded.projects) { box.replaceChildren(head, h('p', { class: 'hint', text: 'Wird geladen …' })); }
+  else if (!list.length) { box.replaceChildren(head, h('p', { class: 'hint', style: 'padding:0 8px', text: S.focusScope === 'all' ? 'Keine offenen Jobs.' : 'Dir sind keine offenen Jobs zugeordnet. Unter „Alle Jobs“ siehst du alle.' })); }
+  else box.replaceChildren(head, h('ol', { class: 'fl' }, list.map(({ p, u }, i) => h('li', { class: 'fl-row', 'data-job': p.id, tabindex: '0', role: 'button', 'aria-current': String(p.id === S.focusSel), title: `${u.score} Punkte` },
+    h('span', { class: 'fl-rank', text: String(i + 1) }),
+    h('span', { class: 'fl-dot' + (u.dueDiff != null && u.dueDiff < 0 ? ' hot' : ''), '--c': jobColor(p) }),
+    h('div', { style: 'min-width:0' }, h('div', { class: 'fl-client', text: clientName(p) }), h('div', { class: 'fl-title', text: p.title || 'Ohne Titel' }),
+      h('div', { class: 'fl-why' }, h('span', { class: 'pill st-' + (p.status || 'offen'), text: statusLabel(p.status) }), u.why.filter(([, k]) => k !== 'star').slice(0, 3).map(([t, k]) => h('span', { class: 'why ' + k, text: t })))),
+    h('div', { class: 'fl-side' }, S.focusScope === 'all' && (p.members || []).length ? h('span', { class: 'avatars' }, (p.members || []).slice(0, 3).map(m => avatar(m, 'sm'))) : null, starBtn(p))))));
+  box.scrollTop = keep;
+  renderFocusDetail(list);
+}
+function renderFocusDetail(list) {
+  const stage = $('#focus-stage');
+  const ph = h('div', { class: 'globe-ph', text: 'Hier kommt im nächsten Schritt die Kugel hin. Prüf bitte zuerst, ob die Reihenfolge rechts zu deinem Gefühl passt.' });
+  const it = list.find(x => x.p.id === S.focusSel);
+  if (!it) { stage.replaceChildren(ph); return; }
+  const { p, u } = it;
+  const rank = list.indexOf(it) + 1;
+  const mem = p.members || [];
+  const mails = u.mails.slice(0, 3);
+  const snip = t => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > 180 ? s.slice(0, 180) + ' …' : s; };
+  stage.replaceChildren(ph, h('article', { class: 'fd', '--c': jobColor(p) },
+    h('div', {},
+      h('div', { class: 'fd-client', text: `Platz ${rank} · ${clientName(p)}` }),
+      h('h3', { text: p.title || 'Ohne Titel' })),
+    h('div', { class: 'fd-top' }, h('span', { class: 'pill st-' + (p.status || 'offen'), text: statusLabel(p.status) }), dueChip(p), starBtn(p)),
+    u.why.length ? h('div', {}, h('h4', { text: 'Warum so weit oben' }), h('div', { class: 'fl-why' }, u.why.map(([t, k]) => h('span', { class: 'why ' + k, text: t })))) : null,
+    h('dl', { class: 'fd-facts' },
+      h('dt', { text: 'Zuständig' }), h('dd', {}, mem.length ? mem.map(m => h('span', { class: 'person' }, avatar(m, 'sm'), nameOf(m))) : h('span', { class: 'hint', style: 'margin:0', text: 'niemand zugeordnet' })),
+      h('dt', { text: 'Fälligkeit' }), h('dd', {}, p.due ? dueChip(p) : h('span', { class: 'hint', style: 'margin:0', text: 'kein Termin eingetragen' })),
+      h('dt', { text: 'Eingeplant' }), h('dd', { text: u.weekH ? `diese Woche ${fmtH(u.weekH)}${u.todayH ? `, davon heute ${fmtH(u.todayH)}` : ''}` : 'diese Woche nicht' }),
+      h('dt', { text: 'E-Mails' }), h('dd', { text: u.mails.length ? `${u.mails.length} zugeordnet` : 'keine zugeordnet' })),
+    u.notes.length ? h('div', {}, h('h4', { text: `Offene Notizen (${u.notes.length})` }), h('ul', { class: 'fd-notes' }, u.notes.slice(0, 6).map(n => h('li', { text: n.text }))),
+      u.notes.length > 6 ? h('p', { class: 'hint', text: `+ ${u.notes.length - 6} weitere` }) : null) : null,
+    mails.length ? h('div', {}, h('h4', { text: 'Letzte E-Mails' }), h('div', { class: 'fd-mails' }, mails.map(m => h('div', { class: 'fd-mail ' + (m.dir === 'out' ? 'out' : 'in') },
+      h('div', { class: 'mh' }, h('b', { text: m.dir === 'out' ? 'Gesendet' : 'Empfangen' }), h('span', { text: addrLabel(m.from) }), h('span', { text: fmtMailDate(m.date) }), ownerLabel(m) ? h('span', { text: ownerLabel(m) }) : null),
+      h('div', { class: 'ms', text: m.subject || '(ohne Betreff)' }),
+      m.text ? h('div', { class: 'mt2', text: snip(m.text) }) : null)))) : null,
+    h('div', { class: 'fd-actions' },
+      h('button', { class: 'btn primary', type: 'button', 'data-act': 'f-open', 'data-job': p.id }, svg(ICON.mail), 'Kachel & E-Mails öffnen'),
+      h('button', { class: 'btn write-only', type: 'button', 'data-act': 'f-plan', 'data-job': p.id }, svg(ICON.cal), 'Einplanen'),
+      h('button', { class: 'btn write-only', type: 'button', 'data-act': 'f-edit', 'data-job': p.id }, svg(ICON.edit), 'Job bearbeiten')),
+    h('details', { class: 'fd-rule' }, h('summary', { text: `So wird gerechnet (dieser Job: ${u.score} Punkte)` }),
+      h('ul', {},
+        h('li', { text: 'Stern „wichtig“: +40' }),
+        h('li', { text: 'Fälligkeit: überfällig +60 (plus 2 je Tag, max. +30), heute/morgen +50, bis 7 Tage +35, bis 14 Tage +20' }),
+        h('li', { text: 'Letzte E-Mail ist eingegangen und unbeantwortet: +30, plus 2 je Tag Wartezeit (max. +14); älter als 3 Wochen nur +10' }),
+        h('li', { text: 'Heute von dir eingeplant +25, diese Woche +12' }),
+        h('li', { text: 'Status „In Arbeit“ +20, „Offen“ +12, „Wartet auf Kunde“ 0' }),
+        h('li', { text: 'Offene Notizen: +3 je Notiz (max. +12)' })))));
+}
+function onFocusClick(e) {
+  const b = e.target.closest('[data-act]'), act = b && b.dataset.act;
+  if (act === 'star') {
+    e.stopPropagation();
+    const p = proj(b.dataset.job); if (!p || !S.canWrite) return;
+    const v = !p.star;
+    S.projects.set(p.id, { ...p, star: v }); queueRender();
+    write('projects/' + p.id, () => pDoc(p.id).update({ star: v }), v ? 'Als wichtig markiert' : 'Markierung entfernt');
+    return;
+  }
+  if (act === 'f-open') { openMailView(b.dataset.job); return; }
+  if (act === 'f-plan') { openSlotDialog({ projectId: b.dataset.job, date: ymd(today()) }); return; }
+  if (act === 'f-edit') { openProjectDialog(b.dataset.job); return; }
+  const row = e.target.closest('.fl-row');
+  if (row && row.dataset.job !== S.focusSel) { S.focusSel = row.dataset.job; queueRender(); if (window.matchMedia('(max-width:900px)').matches) setTimeout(() => $('#focus-stage').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+}
+
 /* ---------- Dialoge ---------- */
 let modalClose = null;
 function openModal(title, body, actions) {
@@ -2466,14 +2658,14 @@ function renderIdeas() {
 /* ---------- Ereignisse ---------- */
 function setView(v, push = true) {
   S.view = v;
-  if (push) { const tag = { board: 'projekte', boards: 'boards', month: 'monat', week: 'woche', day: 'tag' }[v]; if (tag) { try { if (location.hash !== '#' + tag) history.replaceState(null, '', '#' + tag); } catch (e) { location.hash = tag; } } }
+  if (push) { const tag = { board: 'projekte', boards: 'boards', month: 'monat', week: 'woche', day: 'tag', focus: 'kugel' }[v]; if (tag) { try { if (location.hash !== '#' + tag) history.replaceState(null, '', '#' + tag); } catch (e) { location.hash = tag; } } }
   queueRender();
 }
 function applyHash() {
   const t = (location.hash || '').slice(1);
   if (t.startsWith('mail/')) { S.view = 'mail'; try { S.mailJob = decodeURIComponent(t.slice(5)); } catch (e) { S.mailJob = t.slice(5); } window.scrollTo(0, 0); return; }
   if (t === 'ideen') { if (S.view !== 'ideas') window.scrollTo(0, 0); S.view = 'ideas'; return; }
-  S.view = t === 'monat' ? 'month' : t === 'woche' ? 'week' : t === 'tag' ? 'day' : t === 'boards' ? 'boards' : 'board';
+  S.view = t === 'monat' ? 'month' : t === 'woche' ? 'week' : t === 'tag' ? 'day' : t === 'boards' ? 'boards' : t === 'kugel' ? 'focus' : 'board';
 }
 function bindStatic() {
   for (const t of $$('.tab')) t.addEventListener('click', () => setView(t.dataset.view));
@@ -2502,6 +2694,11 @@ function bindStatic() {
   });
   $('#mail-back').addEventListener('click', () => setView(isPers(proj(S.mailJob)) ? 'boards' : 'board'));
   $('#ideas-back').addEventListener('click', () => setView('board'));
+  $('#focus-scope').addEventListener('click', e => { const b = e.target.closest('button[data-scope]'); if (!b) return; S.focusScope = b.dataset.scope; savePrefs(); queueRender(); });
+  for (const sel of ['#focus-list', '#focus-stage']) {
+    $(sel).addEventListener('click', onFocusClick);
+    $(sel).addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('fl-row')) { e.preventDefault(); onFocusClick(e); } });
+  }
   $('#idea-btn').addEventListener('click', () => { if (S.view === 'ideas') { setView('board'); return; } if (location.hash !== '#ideen') location.hash = 'ideen'; else { S.view = 'ideas'; queueRender(); } setTimeout(() => { const t = $('#idea-text'); if (t && !t.value) t.focus(); }, 60); });
   $('#idea-form').addEventListener('submit', submitIdea);
   $('#idea-text').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submitIdea(e); } });
