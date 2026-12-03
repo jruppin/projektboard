@@ -137,28 +137,24 @@ button.pill.jobs-count:hover{filter:brightness(.96)}
 .grid{--tile-min:290px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile-min),1fr));grid-auto-rows:4px;column-gap:14px;row-gap:0;align-items:start}
 .grid[data-density="s"]{--tile-min:230px}
 .grid[data-density="l"]{--tile-min:360px}
-/* Kacheln: dunkles Anthrazit mit Verlauf, Kundenfarbe nur im Titelbereich */
+/* Kacheln: dunkles Anthrazit mit Verlauf, Kundenfarbe als Streifen oben */
 .tile{
   --surface:#2a2f33; --surface-2:rgba(255,255,255,.06); --ink:#f3f5f6; --muted:#aab3b8;
   --line:rgba(255,255,255,.13); --accent:#62d2c0; --accent-ink:#0a201c; --accent-soft:rgba(98,210,192,.18);
   --ok:#74e0a2; --warn:#f3b75e; --bad:#ff8f86;
   background:linear-gradient(135deg,#3a4045 0%,#2a2f33 45%,#1b1e21 100%);
-  color:var(--ink);border:1px solid #15181a;border-radius:var(--r);
+  color:var(--ink);border:1px solid #15181a;border-top:10px solid var(--c,var(--accent));border-radius:var(--r);
   box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 22px rgba(10,14,16,.16);
   display:flex;flex-direction:column;min-width:0;overflow:hidden;color-scheme:dark}
 .tile .icon-btn{color:rgba(255,255,255,.72)}
 .tile .icon-btn:hover{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
-.tile-head{background:var(--c,var(--accent));color:#fff;padding-top:12px;padding-bottom:10px}
-.tile-meta{background:transparent;color:var(--ink);padding-top:10px;padding-bottom:12px}
-.tile-head .client{color:rgba(255,255,255,.85)}
-.tile .grip,.tile:hover .grip{color:rgba(255,255,255,.75)}
-.tile-head .icon-btn{color:#fff}
-.tile-head .icon-btn:hover{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
-.tile.on-light .tile-head{color:#13201d}
-.tile.on-light .tile-head .client{color:rgba(19,32,29,.75)}
-.tile.on-light .grip,.tile.on-light:hover .grip{color:rgba(19,32,29,.55)}
-.tile.on-light .tile-head .icon-btn{color:#13201d}
-.tile.on-light .tile-head .icon-btn:hover{background:rgba(0,0,0,.08);color:#13201d}
+.tile-head,.tile-meta{background:transparent;color:var(--ink)}
+.tile-head{padding-top:12px}
+.tile-meta{padding-bottom:12px}
+.tile-head .client{color:var(--muted)}
+.tile .grip,.tile:hover .grip{color:rgba(255,255,255,.55)}
+.tile-head .icon-btn{color:rgba(255,255,255,.82)}
+.tile-head .icon-btn:hover{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
 .tile-meta .pill{background:rgba(255,255,255,.1);border-color:transparent;color:var(--ink)}
 .tile-meta button.pill:hover{background:rgba(255,255,255,.18);border-color:transparent}
 .tile-meta .pill::before{background:var(--muted)}
@@ -202,6 +198,18 @@ button.pill.jobs-count:hover{filter:brightness(.96)}
 button.pill:hover{border-color:var(--accent)}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .pill.chip::before{display:none}
+.pill > svg{width:11px;height:11px;margin:0 -3px 0 -1px;opacity:.75}
+.st-menu{position:absolute;z-index:60;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(10,20,18,.22);padding:5px;display:grid;gap:2px}
+.st-opt{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;border-radius:7px;padding:7px 10px;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
+.st-opt:hover,.st-opt:focus-visible{background:var(--surface-2);outline:none}
+.st-opt:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.st-opt .st-dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.st-opt.st-offen .st-dot{background:var(--muted)}
+.st-opt .st-lab{flex:1;color:var(--ink)}
+.st-opt svg{width:15px;height:15px;color:var(--accent)}
+.st-opt[aria-checked="true"]{font-weight:600}
+.st-opt.st-arbeit,.st-opt.st-wartet,.st-opt.st-erledigt{background:none}
+.st-opt.st-arbeit:hover,.st-opt.st-wartet:hover,.st-opt.st-erledigt:hover{background:var(--surface-2)}
 .st-offen{color:var(--muted)}
 .st-arbeit{color:var(--accent);background:var(--accent-soft);border-color:transparent}
 .st-wartet{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,var(--surface));border-color:transparent}
@@ -1579,7 +1587,7 @@ function updateJob(je, p, c) {
   if (isPers(p)) { const eb = $('[data-act="edit"]', je); if (eb) { eb.title = 'Idee bearbeiten'; eb.setAttribute('aria-label', 'Idee bearbeiten'); } const g = $('.job-grip', je); if (g) g.title = 'Idee verschieben'; }
   $('.job-title', je).textContent = p.title || 'Ohne Titel';
   const meta = $('.job-meta', je);
-  const parts = [h('button', { class: `pill st-${p.status || 'offen'}`, type: 'button', 'data-act': 'status', title: 'Status weiterschalten', disabled: !S.canWrite }, statusLabel(p.status)), dueChip(p)];
+  const parts = [h('button', { class: `pill st-${p.status || 'offen'}`, type: 'button', 'data-act': 'status', title: 'Status ändern', 'aria-haspopup': 'menu', 'aria-expanded': String(!!(statusMenu && statusMenu.pid === p.id)), disabled: !S.canWrite }, statusLabel(p.status), S.canWrite ? svg(ICON.chev) : null), dueChip(p)];
   const wh = weekHours(p.id);
   if (wh > 0) parts.push(h('button', { class: 'pill chip hours', type: 'button', 'data-act': 'to-week', title: 'In der Wochenplanung zeigen' }, `${fmtH(wh)} diese Woche`));
   const mem = (p.members || []).slice(0, 4);
@@ -2561,6 +2569,52 @@ function onFocusClick(e) {
   if (row) selectFocus(row.dataset.job, 'list');
 }
 
+
+/* ---------- Status-Auswahl als Aufklapp-Menü ---------- */
+let statusMenu = null;
+function closeStatusMenu(focusBack) {
+  if (!statusMenu) return;
+  const { el, pid } = statusMenu; statusMenu = null; el.remove();
+  const btn = $(`.job[data-job="${CSS.escape(pid)}"] [data-act="status"]`);
+  if (btn) { btn.setAttribute('aria-expanded', 'false'); if (focusBack) btn.focus(); }
+}
+function openStatusMenu(btn, pid) {
+  if (statusMenu && statusMenu.pid === pid) { closeStatusMenu(true); return; }
+  closeStatusMenu();
+  const p = proj(pid); if (!p || !S.canWrite) return;
+  const cur = p.status || 'offen';
+  const el = h('div', { class: 'st-menu', role: 'menu', 'aria-label': 'Status wählen' },
+    STATUS.map(s => h('button', { class: 'st-opt st-' + s.id, type: 'button', role: 'menuitemradio', 'aria-checked': String(s.id === cur), 'data-st': s.id },
+      h('span', { class: 'st-dot' }), h('span', { class: 'st-lab', text: s.label }), s.id === cur ? svg(ICON.check) : null)));
+  document.body.append(el);
+  const r = btn.getBoundingClientRect(), w = el.offsetWidth, hh = el.offsetHeight;
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - w - 8)) + window.scrollX;
+  const top = (r.bottom + hh + 8 > window.innerHeight && r.top - hh - 4 > 0 ? r.top - hh - 4 : r.bottom + 4) + window.scrollY;
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  statusMenu = { el, pid };
+  btn.setAttribute('aria-expanded', 'true');
+  el.addEventListener('click', e => {
+    const o = e.target.closest('[data-st]'); if (!o) return;
+    e.stopPropagation(); closeStatusMenu(true); setJobStatus(pid, o.dataset.st);
+  });
+  el.addEventListener('keydown', e => {
+    const opts = [...el.querySelectorAll('[data-st]')], i = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); opts[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeStatusMenu(true); }
+    else if (e.key === 'Tab') closeStatusMenu();
+  });
+  (el.querySelector('[aria-checked="true"]') || el.querySelector('[data-st]')).focus();
+}
+function setJobStatus(pid, next) {
+  const p = proj(pid); if (!p || !S.canWrite || (p.status || 'offen') === next) return;
+  S.projects.set(p.id, { ...p, status: next }); queueRender();
+  write('projects/' + p.id, () => pDoc(p.id).update({ status: next }), `Status: ${statusLabel(next)}`);
+}
+
 /* ---------- Dialoge ---------- */
 let modalClose = null;
 function openModal(title, body, actions) {
@@ -2927,6 +2981,8 @@ function applyHash() {
 }
 function bindStatic() {
   window.addEventListener('resize', () => { if (S.view === 'day' && !S.dragging) queueRender(); }); // Tagesansicht füllt die Bildschirmhöhe
+  window.addEventListener('resize', () => closeStatusMenu());
+  window.addEventListener('scroll', e => { if (statusMenu && !(e.target instanceof Element && e.target.closest('.st-menu'))) closeStatusMenu(); }, true);
   for (const t of $$('.tab')) t.addEventListener('click', () => setView(t.dataset.view));
   window.addEventListener('hashchange', () => { applyHash(); queueRender(); });
   $('#q').addEventListener('input', e => { S.q = e.target.value; queueRender(); });
@@ -3007,6 +3063,7 @@ function bindStatic() {
   document.addEventListener('click', e => {
     if (S.suppressClick && Date.now() - S.suppressClick < 500) { S.suppressClick = 0; return; }
     const t = e.target;
+    if (statusMenu && !t.closest('.st-menu') && !(t.closest('[data-act="status"]') && t.closest('.job') && t.closest('.job').dataset.job === statusMenu.pid)) closeStatusMenu();
     const act = t.closest('[data-act]');
     const tile = t.closest('.tile');
     const job = t.closest('.job');
@@ -3020,14 +3077,7 @@ function bindStatic() {
       if (a === 'edit' && job) { openProjectDialog(job.dataset.job); return; }
       if (a === 'plan' && job) { openSlotDialog({ projectId: job.dataset.job, date: ymd(today()) }); return; }
       if (a === 'done-jobs' && tile) { const id = tile.dataset.id; if (S.openDone.has(id)) S.openDone.delete(id); else S.openDone.add(id); queueRender(); return; }
-      if (a === 'status' && job) {
-        const p = proj(job.dataset.job); if (!p || !S.canWrite) return;
-        const i = STATUS.findIndex(s => s.id === (p.status || 'offen'));
-        const next = STATUS[(i + 1) % STATUS.length].id;
-        S.projects.set(p.id, { ...p, status: next }); queueRender();
-        write('projects/' + p.id, () => pDoc(p.id).update({ status: next }), `Status: ${statusLabel(next)}`);
-        return;
-      }
+      if (a === 'status' && job) { openStatusMenu(act, job.dataset.job); return; }
       if (a === 'to-week') { S.weekStart = monday(new Date()); setView('week'); return; }
       if (a === 'mail-job' && job) { openMailView(job.dataset.job); return; }
       if (a === 'notes-job' && job) { toggleJobNotes(job.dataset.job); return; }
