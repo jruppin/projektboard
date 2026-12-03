@@ -137,28 +137,45 @@ button.pill.jobs-count:hover{filter:brightness(.96)}
 .grid{--tile-min:290px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile-min),1fr));grid-auto-rows:4px;column-gap:14px;row-gap:0;align-items:start}
 .grid[data-density="s"]{--tile-min:230px}
 .grid[data-density="l"]{--tile-min:360px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.tile-head,.tile-meta{background:var(--c,var(--accent));color:#fff}
-.tile-head{padding-top:14px}
-.tile-meta{padding-bottom:12px}
-.tile .client{color:rgba(255,255,255,.85)}
+/* Kacheln: dunkles Anthrazit mit Verlauf, Kundenfarbe nur im Titelbereich */
+.tile{
+  --surface:#2a2f33; --surface-2:rgba(255,255,255,.06); --ink:#f3f5f6; --muted:#aab3b8;
+  --line:rgba(255,255,255,.13); --accent:#62d2c0; --accent-ink:#0a201c; --accent-soft:rgba(98,210,192,.18);
+  --ok:#74e0a2; --warn:#f3b75e; --bad:#ff8f86;
+  background:linear-gradient(135deg,#3a4045 0%,#2a2f33 45%,#1b1e21 100%);
+  color:var(--ink);border:1px solid #15181a;border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 22px rgba(10,14,16,.16);
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;color-scheme:dark}
+.tile .icon-btn{color:rgba(255,255,255,.72)}
+.tile .icon-btn:hover{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
+.tile-head{background:var(--c,var(--accent));color:#fff;padding-top:12px;padding-bottom:10px}
+.tile-meta{background:transparent;color:var(--ink);padding-top:10px;padding-bottom:12px}
+.tile-head .client{color:rgba(255,255,255,.85)}
 .tile .grip,.tile:hover .grip{color:rgba(255,255,255,.75)}
 .tile-head .icon-btn{color:#fff}
 .tile-head .icon-btn:hover{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
-.tile-meta .pill{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
-.tile-meta button.pill:hover{background:rgba(255,255,255,.32);border-color:transparent}
-.tile-meta .pill::before{background:#fff}
-.tile-meta .chip.overdue{background:#fff;color:var(--bad)}
-.tile-meta .chip.soon{background:#fff;color:#a85a07}
-.tile-meta .av{border-color:#fff}
-.tile .notes{border-top:0}
-.tile.on-light .tile-head,.tile.on-light .tile-meta{color:#13201d}
+.tile.on-light .tile-head{color:#13201d}
+.tile.on-light .tile-head .client{color:rgba(19,32,29,.75)}
 .tile.on-light .grip,.tile.on-light:hover .grip{color:rgba(19,32,29,.55)}
 .tile.on-light .tile-head .icon-btn{color:#13201d}
 .tile.on-light .tile-head .icon-btn:hover{background:rgba(0,0,0,.08);color:#13201d}
-.tile.on-light .tile-meta .pill{background:rgba(0,0,0,.09);color:#13201d}
-.tile.on-light .tile-meta button.pill:hover{background:rgba(0,0,0,.15)}
-.tile.on-light .tile-meta .pill::before{background:#13201d}
+.tile-meta .pill{background:rgba(255,255,255,.1);border-color:transparent;color:var(--ink)}
+.tile-meta button.pill:hover{background:rgba(255,255,255,.18);border-color:transparent}
+.tile-meta .pill::before{background:var(--muted)}
+.tile-meta .pill.st-arbeit::before{background:var(--accent)}
+.tile-meta .pill.st-wartet::before{background:var(--warn)}
+.tile-meta .pill.st-erledigt::before{background:var(--ok)}
+.tile-meta .chip.overdue{background:rgba(255,143,134,.16);color:var(--bad);border-color:transparent}
+.tile-meta .chip.soon{background:rgba(243,183,94,.15);color:var(--warn);border-color:transparent}
+.tile .av{border-color:#2a2f33}
+.tile .notes{border-top:0}
+.tile .job-add input::placeholder,.tile .note-add input::placeholder{color:rgba(255,255,255,.5)}
+.tile .job-add input{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.22)}
+.tile .note-add input{background:rgba(0,0,0,.22)}
+.tile .note-add input:focus,.tile .job-add input:focus{background:rgba(0,0,0,.32)}
+.tile .job-add{background:rgba(0,0,0,.16)}
+.tile .job-grip{color:rgba(255,255,255,.3)}
+.tile .job:hover .job-grip{color:var(--muted)}
 .custom-color{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:400;color:var(--ink)}
 .custom-color input[type="color"]{width:40px;height:32px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
 .custom-color .hex-input{width:110px;font-family:var(--font-mono);text-transform:lowercase}
@@ -531,6 +548,7 @@ a.btn{text-decoration:none;color:inherit}
 .lane-area{position:relative;border-left:1px solid var(--line);cursor:copy}
 .readonly .lane-area{cursor:default}
 .lane-area .hr{height:var(--ph);border-top:1px solid var(--line)}
+.lane-area .hr.off,.hours-col div.off{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .lane-area .hr::after{content:"";display:block;height:50%;border-bottom:1px dotted color-mix(in srgb,var(--line) 70%,transparent)}
 .block{position:absolute;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:var(--c);color:#fff;padding:5px 8px 10px;font-size:12.5px;overflow:hidden;cursor:grab;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow);user-select:none}
 .readonly .block{cursor:pointer}
@@ -917,6 +935,7 @@ function luminance(hex) {
 const darkTextOn = hex => 1.05 / (luminance(hex) + 0.05) < 2.5;
 const DAY_CAP = 8;
 const CORE_START = 9, CORE_END = 18; // Kernarbeitszeit 09:00–18:00
+const DAY_START = 8, DAY_END = 19; // Tagesansicht: Zeitstrahl 08:00–19:00
 
 /* ---------- Zustand ---------- */
 /* Eine Map-Sicht über geteilte (Projekte) und persönliche Daten (Boards); persönlich = ID in S.pIds */
@@ -946,14 +965,14 @@ const S = {
   view: 'board', weekStart: monday(new Date()), day: today(), month: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   person: prefs.person || 'all', q: '', status: 'all',
   showDone: !!prefs.showDone, density: prefs.density || 'm', weekend: !!prefs.weekend,
-  tilesOpen: prefs.tilesOpen !== false, tileOpen: new Map(Object.entries(prefs.tileOpen || {}).filter(([, v]) => typeof v === 'boolean')),
+  tilesOpen: prefs.tilesOpen !== false, boardsOpen: prefs.boardsOpen !== false, tileOpen: new Map(Object.entries(prefs.tileOpen || {}).filter(([, v]) => typeof v === 'boolean')),
   notesOpen: prefs.notesOpen !== false, jobNotes: new Map(Object.entries(prefs.jobNotes || {}).filter(([, v]) => typeof v === 'boolean')),
   expanded: new Set(), dragging: false, pending: false, sortables: [], boardSortable: null,
   ideas: new Map(), ideaComments: new Map(), ideasErr: null, ideasLoaded: false, ideasSig: '', ideaSort: prefs.ideaSort === 'old' ? 'old' : 'new', ideaFilter: ['open', 'done'].includes(prefs.ideaFilter) ? prefs.ideaFilter : 'all', ideaDrafts: new Map(), ideaEdit: null,
   focusScope: prefs.focusScope === 'all' ? 'all' : 'me', focusSel: null, focusOpen: false
 };
 function savePrefs() {
-  try { localStorage.setItem('pb-prefs-v1', JSON.stringify({ person: S.person, showDone: S.showDone, density: S.density, weekend: S.weekend, notesOpen: S.notesOpen, jobNotes: Object.fromEntries(S.jobNotes), tilesOpen: S.tilesOpen, tileOpen: Object.fromEntries(S.tileOpen), ideaSort: S.ideaSort, ideaFilter: S.ideaFilter, focusScope: S.focusScope })); } catch (e) { /* egal */ }
+  try { localStorage.setItem('pb-prefs-v1', JSON.stringify({ person: S.person, showDone: S.showDone, density: S.density, weekend: S.weekend, notesOpen: S.notesOpen, jobNotes: Object.fromEntries(S.jobNotes), tilesOpen: S.tilesOpen, boardsOpen: S.boardsOpen, tileOpen: Object.fromEntries(S.tileOpen), ideaSort: S.ideaSort, ideaFilter: S.ideaFilter, focusScope: S.focusScope })); } catch (e) { /* egal */ }
 }
 
 /* ---------- Abgeleitete Daten ---------- */
@@ -1409,14 +1428,19 @@ async function sortTilesAbc() {
   toast(ok ? 'Alphabetisch sortiert' : 'Nicht alle Kacheln konnten gespeichert werden', !ok);
 }
 /* Kacheln ein-/ausklappen: globaler Standard + Abweichungen je Kunde (im Browser gemerkt); bei einer Suche immer offen */
-const tileIsOpen = cid => !!S.q.trim() || (S.tileOpen.has(cid) ? S.tileOpen.get(cid) : S.tilesOpen);
+// Projekte und Boards haben je einen eigenen Standard, damit sich die beiden Bereiche getrennt ein-/ausklappen lassen
+const tileDefault = cid => isPers(S.clients.get(cid)) ? S.boardsOpen : S.tilesOpen;
+const tileIsOpen = cid => !!S.q.trim() || (S.tileOpen.has(cid) ? S.tileOpen.get(cid) : tileDefault(cid));
 function toggleAllTiles() {
   const anyOpen = visibleClients().some(x => tileIsOpen(x.c.id));
-  S.tilesOpen = !anyOpen; S.tileOpen.clear(); savePrefs(); queueRender();
+  const pers = inBoards();
+  if (pers) S.boardsOpen = !anyOpen; else S.tilesOpen = !anyOpen;
+  for (const cid of [...S.tileOpen.keys()]) if (isPers(S.clients.get(cid)) === pers) S.tileOpen.delete(cid);
+  savePrefs(); queueRender();
 }
 function toggleTile(cid) {
   const open = !tileIsOpen(cid);
-  if (open === S.tilesOpen) S.tileOpen.delete(cid); else S.tileOpen.set(cid, open);
+  if (open === tileDefault(cid)) S.tileOpen.delete(cid); else S.tileOpen.set(cid, open);
   savePrefs(); queueRender();
 }
 /* Notizen ein-/ausklappen: globaler Standard + Abweichungen je Job (im Browser gemerkt) */
@@ -2023,15 +2047,20 @@ function renderDay() {
     ...untimed.map(s => slotCard(s))
   );
 
-  let H0 = 7, H1 = 20;
+  // Zeitstrahl 08–19 Uhr (Kernzeit 09–18 hell, Randstunden dezent hinterlegt); erweitert sich, wenn Termine außerhalb liegen
+  let H0 = DAY_START, H1 = DAY_END;
   for (const s of timed) { const m = toMin(s.start); H0 = Math.min(H0, Math.floor(m / 60)); H1 = Math.max(H1, Math.ceil((m + (Number(s.hours) || 0) * 60) / 60)); }
   H1 = Math.min(H1, 24);
-  const PX = 56;
-  const tl = $('#timeline'); tl.style.setProperty('--ph', PX + 'px');
+  const tl = $('#timeline');
+  // Höhe je Stunde so wählen, dass der Zeitstrahl die volle Bildschirmhöhe füllt
+  const top = tl.getBoundingClientRect().top + window.scrollY;
+  const avail = window.innerHeight - (top > 0 ? top : 260) - 18;
+  const PX = Math.max(40, Math.min(110, Math.floor(avail / (H1 - H0))));
+  tl.style.setProperty('--ph', PX + 'px');
   const hoursCol = h('div', { class: 'hours-col' });
   const area = h('div', { class: 'lane-area', 'data-date': key, 'data-h0': H0, 'data-h1': H1, 'data-px': PX, title: S.canWrite ? 'Klicken, um hier Zeit einzuplanen' : null });
   area.addEventListener('pointerdown', onBlockPointerDown);
-  for (let hr = H0; hr < H1; hr++) { hoursCol.append(h('div', { text: `${pad(hr)}:00` })); area.append(h('div', { class: 'hr' })); }
+  for (let hr = H0; hr < H1; hr++) { const off = hr < CORE_START || hr >= CORE_END; hoursCol.append(h('div', { class: off ? 'off' : null, text: `${pad(hr)}:00` })); area.append(h('div', { class: 'hr' + (off ? ' off' : '') })); }
 
   // Überschneidungen in Spuren verteilen
   const items = timed.map(s => ({ s, a: toMin(s.start), b: toMin(s.start) + Math.max(15, (Number(s.hours) || 0) * 60) })).sort((x, y) => x.a - y.a);
@@ -2096,7 +2125,7 @@ function renderDayMail(pids) {
   if (sig === S.mailSig && col.childElementCount) return;
   S.mailSig = sig;
   const scroll = col.scrollTop;
-  const head = [h('h4', { text: 'E-Mails' }), h('p', { class: 'hint', text: 'Zugeordnete E-Mail-Verläufe der an diesem Tag geplanten Jobs – neueste oben, stündlich aktualisiert.' })];
+  const head = [h('h4', { text: 'E-Mails' }), h('p', { class: 'hint', text: 'Zugeordnete E-Mail-Verläufe der an diesem Tag geplanten Jobs – neueste oben, werktags alle 2 Stunden aktualisiert.' })];
   if (S.threadsErr) { col.replaceChildren(...head, h('p', { class: 'hint', text: 'E-Mail-Verläufe sind noch nicht freigeschaltet.' })); return; }
   if (!threads.length) { col.replaceChildren(...head, h('p', { class: 'hint', text: pids.length ? 'Keine zugeordneten E-Mails zu den geplanten Jobs.' : 'Für diesen Tag ist noch nichts geplant.' })); return; }
   const cards = threads.map((t, i) => threadCard(t, { ctx: 'd', open: i === 0, all: false, pid: threadJobs(t).find(j => set.has(j)) }));
@@ -2187,7 +2216,7 @@ function renderMailView() {
   S.mailSigP = sig;
   const scroll = col.scrollTop;
   const n = threads.reduce((a, t) => a + t.messages.length, 0);
-  const head = [h('h4', { text: 'E-Mail-Verlauf' }), h('p', { class: 'hint', text: threads.length ? `${n} E-Mail${n === 1 ? '' : 's'} in ${threads.length} Verl${threads.length === 1 ? 'auf' : 'äufen'} – neueste oben, stündlich aktualisiert.` : 'Neue E-Mails werden stündlich eindeutig zugeordneten Jobs hinzugefügt.' })];
+  const head = [h('h4', { text: 'E-Mail-Verlauf' }), h('p', { class: 'hint', text: threads.length ? `${n} E-Mail${n === 1 ? '' : 's'} in ${threads.length} Verl${threads.length === 1 ? 'auf' : 'äufen'} – neueste oben, werktags alle 2 Stunden aktualisiert.` : 'Neue E-Mails werden stündlich eindeutig zugeordneten Jobs hinzugefügt.' })];
   if (S.threadsErr) { col.replaceChildren(...head, h('p', { class: 'hint', text: 'E-Mail-Verläufe sind noch nicht freigeschaltet.' })); return; }
   if (!threads.length) { col.replaceChildren(...head, h('p', { class: 'hint', text: 'Zu diesem Job sind noch keine E-Mails zugeordnet.' })); return; }
   col.replaceChildren(...head, ...threads.map(t => threadCard(t, { ctx: 'p', open: true, all: true, pid: p.id })));
@@ -2897,6 +2926,7 @@ function applyHash() {
   S.view = t === 'monat' ? 'month' : t === 'woche' ? 'week' : t === 'tag' ? 'day' : t === 'boards' ? 'boards' : t === 'kugel' ? 'focus' : 'board';
 }
 function bindStatic() {
+  window.addEventListener('resize', () => { if (S.view === 'day' && !S.dragging) queueRender(); }); // Tagesansicht füllt die Bildschirmhöhe
   for (const t of $$('.tab')) t.addEventListener('click', () => setView(t.dataset.view));
   window.addEventListener('hashchange', () => { applyHash(); queueRender(); });
   $('#q').addEventListener('input', e => { S.q = e.target.value; queueRender(); });
